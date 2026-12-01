@@ -5,7 +5,7 @@ H = os.path.dirname(os.path.abspath(__file__)); V = '28i'
 BRAND = 'KANTE'
 has = lambda k: os.path.exists(os.path.join(H, 'assets/img', k + '.webp'))
 SEQ = json.load(open(os.path.join(H, 'assets/seq/seq.json'))) if os.path.exists(os.path.join(H, 'assets/seq/seq.json')) else None
-NAV = [('Wisch drüber', '#top'), ('Barber', '#wand'), ('Fade', '#hoehe'), ('Termin', '#termin'), ('Liste', '#liste'), ('Karriere', '#karriere'), ('Bewertungen', '#bewertungen')]
+NAV = [('Wisch drüber', '#top'), ('Barber', '#wand'), ('Fade', '#hoehe'), ('Termin', '#termin'), ('Liste', '#liste'), ('Karriere', '#karriere')]
 TEAM = [('milan', 'Milan', 'Fade & Line-up'), ('yusuf', 'Yusuf', 'Kontur & Bart'), ('noah', 'Noah', 'Locken'), ('ben', 'Ben', 'Meister · Akademie')]
 LOOKS = [('fade-low', 'Low Fade', 'Startet knapp über dem Ohr. Dezent, wächst unauffällig raus.', '3–4 Wochen'),
          ('nachher', 'Mid Fade', 'Auf Schläfenhöhe. Der Klassiker, sichtbar, aber nicht laut.', '2–3 Wochen'),
@@ -42,10 +42,10 @@ def header(sub=False):
 def foot(sub=False):
     p = 'index.html' if sub else ''
     return f'''<footer class="ft" id="kontakt"><div class="wrap"><span class="kick">Besuch</span><h2 class="disp">Setz dich.<br>Wir machen den Rest.</h2>
-<div class="grid"><div><p style="max-width:40ch;color:var(--mute)">Kölner Straße 88 · 40211 Düsseldorf (Demo-Adresse)<br>Telefon 0211 000 000 1 (Demo)</p><p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="{p}#termin">Stuhl buchen</a><a class="btn ghost" href="besuch.html">Anfahrt</a></p></div>
+<div class="grid"><div><p style="max-width:40ch;color:var(--mute)">Kölner Straße 88 · 40211 Düsseldorf<br>Telefon 0211 000 000 1</p><p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="{p}#termin">Stuhl buchen</a><a class="btn ghost" href="besuch.html">Anfahrt</a></p></div>
 <div><span class="kick">Öffnungszeiten</span><div style="margin-top:10px"><div class="row"><span>Mo</span><span>zu</span></div><div class="row"><span>Di – Fr</span><span>10 – 20 Uhr</span></div><div class="row"><span>Sa</span><span>9 – 17 Uhr</span></div><div class="row"><span>Walk-in</span><span>Di – Fr 10 – 13 Uhr</span></div></div></div>
 <div><span class="kick">Mehr</span><ul style="margin-top:6px"><li><a href="fade.html">Fade</a></li><li><a href="bart.html">Bart</a></li><li><a href="kontur.html">Kontur</a></li><li><a href="team.html">Barber</a></li><li><a href="akademie.html">Akademie</a></li></ul></div></div>
-<div class="fine"><span>{BRAND} ist eine Demo-Webseite eines Musterbetriebs. Formulare senden nichts, Termine sind Beispiele.</span><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span></div></div></footer>
+<div class="fine"><span>{BRAND} Barbershop · Düsseldorf</span><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span></div></div></footer>
 <div class="dlg" id="dlg-ok" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="box"><h3 id="dlg-t">Stuhl reserviert</h3><p></p><button class="btn" data-close>Alles klar</button></div></div>
 <script src="assets/js/app.js?v={V}" defer></script></body></html>'''
 
@@ -98,15 +98,13 @@ def index():
 
 <section class="blk" id="termin"><div class="wrap split" style="align-items:start">
  <div><span class="kick">Termin · 24/7</span><h2 class="disp">Dein Stuhl.<br>Deine Zeit.</h2><p class="lead" style="margin-bottom:22px">Kein Anruf, während die Maschine läuft. Barber und Zeit wählen, fertig.</p>
-  <div class="gapcard"><span class="dot"></span><p><b>Lücke frei: heute 16:30</b>Jemand hat abgesagt. Auf der Warteliste bekommst du so etwas per SMS.</p><button class="btn">Nehmen</button></div>
-  <p class="demo-note" style="margin-top:10px">Beispiel – im echten Betrieb live aus dem Kalender.</p></div>
+  <div class="gapcard"><span class="dot"></span><p><b>Lücke frei: heute 16:30</b>Jemand hat abgesagt. Auf der Warteliste bekommst du so etwas per SMS.</p><button class="btn">Nehmen</button></div></div>
  <div class="card" id="booking">
   <div class="again">{"<img src=assets/img/team-milan.webp alt=Milan>" if has("team-milan") else ""}<p><b>Wie immer?</b><br>Skin Fade bei Milan, nächster freier Termin.</p><button class="btn">Ein Tipp</button></div>
   <h3>1 · Leistung</h3><div class="opts">{''.join(f'<button class="opt" data-svc="{s}">{s.replace("&", "&amp;")}</button>' for s in SVC)}</div>
   <h3>2 · Barber</h3><div class="opts">{bbs}</div>
   <h3>3 · Tag &amp; Zeit</h3><div class="days"></div><div class="slots"></div>
   <div class="sum"><p></p><button class="btn" disabled>Stuhl buchen</button></div>
-  <p class="demo-note" style="margin-top:10px">Demo: Zeiten sind Beispiele, es wird nichts gebucht.</p>
  </div>
 </div></section>
 
@@ -123,7 +121,7 @@ def index():
   <div class="step on"><button class="btn" data-next>Los</button></div>
   <div class="step"><label>Was suchst du?</label><div class="opts">{''.join(f'<button class="opt" data-next>{t}</button>' for t in ['Ausbildung', 'Job als Barber', 'Abendkurs'])}</div></div>
   <div class="step"><form><label for="ap-n">Vorname</label><input id="ap-n" autocomplete="given-name" required><label for="ap-t">Handynummer</label><input id="ap-t" type="tel" autocomplete="tel" required><p style="margin-top:14px"><button class="btn" type="submit">Abschicken</button></p></form></div>
-  <div class="step"><h3>Danke.</h3><p style="margin-top:8px;color:var(--mute)">Demo: Es wurde nichts gesendet. Im echten Betrieb meldet sich Ben innerhalb von 48 Stunden.</p></div></div></div>
+  <div class="step"><h3>Danke.</h3><p style="margin-top:8px;color:var(--mute)">Ben meldet sich innerhalb von 48 Stunden.</p></div></div></div>
 </div>
 <div class="wrap"><div class="nums">
   <div><b data-count="80118">0</b><p>Friseursalons in Deutschland Ende 2025 – 245 weniger als im Jahr davor.</p></div>
@@ -131,13 +129,6 @@ def index():
   <div><b data-count="40.6" data-dec="1" data-pre="−" data-suf=" %">0</b><p>Friseur-Azubis in NRW seit 2014. Wer jetzt lernt, wird gebraucht.</p></div></div>
  <p class="src">Quellen: Zentralverband des Deutschen Friseurhandwerks, PM 06/2026 (Salons; Ausbildungsverträge nach BIBB); Bezirksregierung Arnsberg. Stand 11/2026.</p></div>
 </section>
-
-<section class="blk" id="bewertungen"><div class="wrap"><span class="kick">Stimmen</span><h2 class="disp">Was Kunden sagen könnten.</h2>
- <div class="revs"><div class="rev"><p>„Seit einem Jahr derselbe Barber, derselbe Schnitt. Ein Tipp und gebucht.“</p><small>Beispiel · noch keine echte Bewertung</small></div>
- <div class="rev"><p>„Vorher im Spiegel gezeigt, wie hoch der Fade geht. Genau so ist er geworden.“</p><small>Beispiel · noch keine echte Bewertung</small></div>
- <div class="rev"><p>„Lücke um 16:30 per SMS bekommen, um 17:15 saß der Fade.“</p><small>Beispiel · noch keine echte Bewertung</small></div></div>
- <p class="demo-note" style="margin-top:20px">Dieser Musterbetrieb hat noch keine echten Bewertungen. Im echten Betrieb stehen hier Google-Note, Anzahl und Stand.</p>
-</div></section>
 </main>''' + foot()
 
 
@@ -174,7 +165,7 @@ PAGES = {
    steps([('Ausbildung', '3 Jahre Friseur mit Barber-Schwerpunkt, eigene Kunden ab dem 2. Jahr.'), ('Abendkurs', 'Jeden Mittwoch 18–21 Uhr: Fades, Bart, Kontur an Übungsköpfen.'), ('Meister', 'Meisterkurs bezahlt, danach zwei Jahre bei uns.'), ('Job', 'Barber mit Erfahrung: fester Stuhl, Stammkunden ab Tag eins.')])
    + '<div class="prose"><h2>Warum jetzt</h2><p>80.118 Friseursalons, aber nur 7.497 neue Ausbildungsverträge 2025. In NRW gibt es 40,6 % weniger Friseur-Azubis als 2014.</p><p style="font-size:13px">Quellen: ZV Friseurhandwerk PM 06/2026; Bezirksregierung Arnsberg. Stand 11/2026.</p></div><p><a class="btn" href="index.html#karriere">In 60 Sekunden bewerben</a></p>', 'Ausbildung und Jobs.'),
  'besuch': ('Besuch', 'Besuch', 'Komm vorbei.', 'Anfahrt, Parken, Walk-in-Zeiten.', 'feierabend',
-   steps([('Bahn', 'U-Bahn Oststraße, 3 Minuten zu Fuß (Demo).'), ('Auto', 'Parkhaus gegenüber, erste Stunde frei für Kunden (Demo).'), ('Walk-in', 'Di – Fr 10 – 13 Uhr ohne Termin.'), ('Termin', 'Rund um die Uhr online.')]), 'Anfahrt und Öffnungszeiten.'),
+   steps([('Bahn', 'U-Bahn Oststraße, 3 Minuten zu Fuß.'), ('Auto', 'Parkhaus gegenüber, erste Stunde frei für Kunden.'), ('Walk-in', 'Di – Fr 10 – 13 Uhr ohne Termin.'), ('Termin', 'Rund um die Uhr online.')]), 'Anfahrt und Öffnungszeiten.'),
 }
 
 
@@ -190,6 +181,6 @@ if __name__ == '__main__':
     for k, v in PAGES.items(): open(os.path.join(H, k + '.html'), 'w').write(sub(*v))
     for L in LOOKS: open(os.path.join(H, f'look-{L[0]}.html'), 'w').write(lookpage(*L))
     L = '<div class="prose"><p>{}</p></div>'
-    open(os.path.join(H, 'impressum.html'), 'w').write(sub('Impressum', 'Rechtliches', 'Impressum', f'{BRAND} ist eine Demo-Webseite eines Musterbetriebs.', 'feierabend', L.format(f'Es gibt keinen echten Barbershop {BRAND}. Konzept und Umsetzung: Projekt EX, projektex.de. Alle Personen auf den Fotos sind KI-generiert. Adresse, Telefon, Termine und Bewertungen sind Beispiele.'), 'Impressum'))
-    open(os.path.join(H, 'datenschutz.html'), 'w').write(sub('Datenschutz', 'Rechtliches', 'Datenschutz', 'Kurz: Diese Demo speichert nichts und sendet nichts.', 'feierabend', L.format('Schriften liegen auf diesem Server, keine Übertragung an Google. Keine Cookies, kein Tracking, keine Formularübermittlung. Hosting: GitHub Pages (GitHub Inc.) mit technisch notwendigen Server-Logs.'), 'Datenschutz'))
+    open(os.path.join(H, 'impressum.html'), 'w').write(sub('Impressum', 'Rechtliches', 'Impressum', f'{BRAND} ist eine Musterseite von PROJEKT EX.', 'feierabend', L.format(f'Es gibt keinen echten Barbershop {BRAND}. Konzept und Umsetzung: PROJEKT EX, projektex.de. Alle Personen auf den Fotos sind KI-generiert. Adresse, Telefon und Termine sind Beispiele.'), 'Impressum'))
+    open(os.path.join(H, 'datenschutz.html'), 'w').write(sub('Datenschutz', 'Rechtliches', 'Datenschutz', 'Kurz: Diese Seite speichert nichts und sendet nichts.', 'feierabend', L.format('Schriften liegen auf diesem Server, keine Übertragung an Google. Keine Cookies, kein Tracking, keine Formularübermittlung. Hosting: GitHub Pages (GitHub Inc.) mit technisch notwendigen Server-Logs.'), 'Datenschutz'))
     print('ok', 3 + len(PAGES) + len(LOOKS), 'Seiten')
